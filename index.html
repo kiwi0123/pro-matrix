@@ -27,9 +27,6 @@
             }
         }
     </script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
@@ -64,7 +61,6 @@
             box-shadow: 0 0 20px rgba(99, 102, 241, 0.35);
         }
 
-        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -85,7 +81,6 @@
             stroke-dasharray: 4 4;
         }
 
-        /* Option selection animations */
         .likert-btn {
             transition: all 0.2s ease;
         }
@@ -99,7 +94,6 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
 
-    <!-- Header / Navbar -->
     <header class="sticky top-0 z-50 glass-card border-b border-slate-800/80 bg-slate-950/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3 cursor-pointer" onclick="app.resetTest()">
@@ -128,12 +122,10 @@
         </div>
     </header>
 
-    <!-- Main Container -->
     <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
         
 
         <section id="phase-1" class="space-y-8 animate-fadeIn">
-            <!-- Hero / Header intro -->
             <div class="text-center max-w-3xl mx-auto space-y-3">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-1">
                     <i class="fa-solid fa-microchip"></i> Adaptive Ideology Analysis Engine
@@ -146,7 +138,6 @@
                 </p>
             </div>
 
-            <!-- Search & Controls -->
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 max-w-4xl mx-auto">
                 <div class="relative w-full sm:w-80">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
@@ -162,12 +153,9 @@
                 </div>
             </div>
 
-            <!-- Primary Ideologies Grid -->
             <div id="primary-ideology-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
-                <!-- Injected via JS -->
             </div>
 
-            <!-- Sub-Ideology Drill Down Modal / Section -->
             <div id="sub-ideology-section" class="hidden glass-card rounded-2xl p-6 sm:p-8 space-y-6 max-w-4xl mx-auto border-indigo-500/30 pulse-glow">
                 <div class="border-b border-slate-800 pb-4">
                     <div class="flex items-center justify-between">
@@ -195,11 +183,7 @@
             </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- PHASE 2: ADAPTIVE QUESTION ENGINE          -->
-        <!-- ========================================== -->
         <section id="phase-2" class="hidden space-y-8 animate-fadeIn max-w-3xl mx-auto">
-            <!-- Progress Bar Header -->
             <div class="space-y-2">
                 <div class="flex justify-between items-end text-xs text-slate-400">
                     <div class="flex items-center gap-2">
@@ -213,7 +197,6 @@
                 </div>
             </div>
 
-            <!-- Question Box -->
             <div class="glass-card rounded-2xl p-6 sm:p-10 space-y-8 border-slate-800 relative overflow-hidden">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -226,7 +209,6 @@
                     </h2>
                 </div>
 
-                <!-- Likert Options -->
                 <div class="grid grid-cols-1 gap-3">
                     <button onclick="app.answerQuestion(2)" class="likert-btn group p-4 rounded-xl border border-emerald-500/30 bg-emerald-950/20 hover:bg-emerald-900/40 text-emerald-200 flex items-center justify-between transition text-left">
                         <span class="font-medium text-sm sm:text-base group-hover:translate-x-1 transition-transform">Strongly Agree</span>
@@ -279,9 +261,6 @@
             </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- PHASE 3: RESULTS & COMPREHENSIVE ANALYTICS -->
-        <!-- ========================================== -->
         <section id="phase-3" class="hidden space-y-10 animate-fadeIn">
             <!-- Header Result Banner -->
             <div class="text-center space-y-3 max-w-3xl mx-auto">
@@ -515,7 +494,6 @@
 
 
     <script>
-        // --- 1. CORE DATA STRUCTURES & IDEOLOGIES DATABASE ---
         
         const PRIMARY_IDEOLOGIES = [
             {
@@ -619,7 +597,6 @@
             }
         ];
 
-        // --- 2. QUESTION POOL (Baseline, Affirmative, Challenger) ---
 
         const BASELINE_QUESTIONS = [
             { id: 'b1', text: "A unregulated free market inherently creates wealth more efficiently than state-planned planning.", axis: 'econ', weight: 1.5, direction: 1, tag: 'Baseline: Economy' },
@@ -633,7 +610,6 @@
         ];
 
         const SPECIFIC_QUESTIONS = {
-            // Affirmative + Challenger questions tailored per variant/ideology
             'anarcho_capitalism': {
                 aff: [
                     { id: 'ac1', text: "Police, courts, and emergency services should all operate as competing private market companies.", axis: 'social', weight: 2.0, direction: 2, tag: 'AnCap Core' },
@@ -701,7 +677,6 @@
             }
         };
 
-        // --- CANONICAL IDEOLOGY BENCHMARKS FOR MATCHING ---
         const CANONICAL_BENCHMARKS = [
             { name: 'Anarcho-Capitalism', x: 85, y: 90, desc: 'Radical privatized capitalism without state.' },
             { name: 'Anarcho-Communism', x: -85, y: 90, desc: 'Stateless, classless communal ownership.' },
@@ -891,7 +866,6 @@
                 }
             }
 
-            // --- 4. BUILD DYNAMIC QUESTION SET & START QUIZ ---
 
             buildAndStartQuiz() {
                 // Combine Baseline + Targeted Specific Affirmative + Challenger Questions
@@ -979,7 +953,6 @@
                 });
             }
 
-            // --- 5. COMPUTE ANALYTICS & PLOT COMPASS ---
 
             calculateResultsAndShow() {
                 let RawEcon = 0, MaxEcon = 0;
